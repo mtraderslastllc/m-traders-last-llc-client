@@ -10,6 +10,7 @@ import { fetchPackageDetails } from '@/lib/action/service-package';
 const GATEWAY_LOGOS = {
     ALLPAYPAYZ: null,
     UTPIA: null,
+    BOUNCE: null,
 };
 
 export default function PackageCheckoutPage({ params }) {
@@ -364,13 +365,18 @@ export default function PackageCheckoutPage({ params }) {
                             </button>
 
                             {activeGateway?.label && (
-                                <div className="flex items-center justify-center gap-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
-                                    {GATEWAY_LOGOS[activeGateway.activeGateway] ? (
-                                        <img src={GATEWAY_LOGOS[activeGateway.activeGateway]} alt="" className="h-4 w-4 object-contain" />
-                                    ) : (
-                                        <CreditCard className="w-4 h-4 text-[#06B6D4] dark:text-[#22D3EE]" />
+                                <div className="flex flex-col items-center gap-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                                    <div className="flex items-center justify-center gap-1.5">
+                                        {GATEWAY_LOGOS[activeGateway.activeGateway] ? (
+                                            <img src={GATEWAY_LOGOS[activeGateway.activeGateway]} alt="" className="h-4 w-4 object-contain" />
+                                        ) : (
+                                            <CreditCard className="w-4 h-4 text-[#06B6D4] dark:text-[#22D3EE]" />
+                                        )}
+                                        <span>Pay with {activeGateway.label}</span>
+                                    </div>
+                                    {activeGateway.activeGateway === 'BOUNCE' && (
+                                        <span>Card details are entered on BounceMoney. This order is confirmed after BounceMoney notifies us.</span>
                                     )}
-                                    <span>Pay with {activeGateway.label}</span>
                                 </div>
                             )}
 

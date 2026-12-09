@@ -64,7 +64,9 @@ function SuccessContent() {
 
                 {/* Main Description */}
                 <p className="text-[#64748B] dark:text-[#94A3B8] text-lg leading-relaxed font-normal">
-                    {copy.text}
+                    {state === "failed" && order?.failureReason
+                        ? "This order was not marked as paid."
+                        : copy.text}
                 </p>
 
                 {/* Key Execution Info Grid */}
